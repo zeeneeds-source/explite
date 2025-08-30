@@ -1,0 +1,11 @@
+poi_id,origin_area,weight,direction
+asda_peckham,SE15,412,inbound
+asda_peckham,SE22,305,inbound
+asda_peckham,SE5,211,inbound
+asda_peckham,SE14,180,inbound
+asda_peckham,SE23,120,inbound
+westfield_stratford,E20,500,inbound
+westfield_stratford,E15,380,inbound
+westfield_stratford,E7,250,inbound
+westfield_stratford,E10,190,inbound
+westfield_stratford,E11,160,inbound

@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Kogenta Explorer Lite",
+    "_postman_id": "b0f2bd3f-9a8d-4f5e-9ca8-kgdemo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/api/health",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POI Search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "demo-pro"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/poi/search?q=asda&lat=51.5&lon=-0.12&radius_m=5000&limit=20",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "poi",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "asda"
+            },
+            {
+              "key": "lat",
+              "value": "51.5"
+            },
+            {
+              "key": "lon",
+              "value": "-0.12"
+            },
+            {
+              "key": "radius_m",
+              "value": "5000"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Busyness at Point",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "demo-pro"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/busyness?lat=51.514&lon=-0.12&at=2025-08-30T10:00:00Z",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "busyness"
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "51.514"
+            },
+            {
+              "key": "lon",
+              "value": "-0.12"
+            },
+            {
+              "key": "at",
+              "value": "2025-08-30T10:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flows for POI",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "demo-pro"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/flows?poi_id=asda_peckham&direction=inbound&window=2025-08-23/2025-08-30",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "flows"
+          ],
+          "query": [
+            {
+              "key": "poi_id",
+              "value": "asda_peckham"
+            },
+            {
+              "key": "direction",
+              "value": "inbound"
+            },
+            {
+              "key": "window",
+              "value": "2025-08-23/2025-08-30"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Forecast for Point",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "demo-pro"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/forecast?lat=51.514&lon=-0.12&horizon_h=168",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "forecast"
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "51.514"
+            },
+            {
+              "key": "lon",
+              "value": "-0.12"
+            },
+            {
+              "key": "horizon_h",
+              "value": "168"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "MCP Schema",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "demo-pro"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/mcp/schema",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "mcp",
+            "schema"
+          ]
+        }
+      }
+    },
+    {
+      "name": "MCP Invoke (busyness_at_point)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "demo-pro"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tool\": \"busyness_at_point\", \"arguments\": {\"lat\": 51.514, \"lon\": -0.12, \"at\": \"2025-08-30T10:00:00Z\"}}"
+        },
+        "url": {
+          "raw": "{{base}}/mcp/tools/invoke",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "mcp",
+            "tools",
+            "invoke"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
